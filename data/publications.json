@@ -8,7 +8,13 @@
     "category": "conference",
     "url": "",
     "pdf": "assets/pdf/ICSE_2027-Agent_RE_STGT.pdf",
-    "manual": true
+    "manual": true,
+    "artifacts": [
+      {
+        "label": "Replication Package",
+        "url": "https://doi.org/10.6084/m9.figshare.32615208"
+      }
+    ]
   },
   {
     "title": "The Ground Truth Effect: Investigating SZZ Variants in Just-in-Time Vulnerability Prediction",
