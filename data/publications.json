@@ -11,6 +11,11 @@
     "manual": true,
     "artifacts": [
       {
+        "label": "Project Website",
+        "url": "https://stefanolambiase.github.io/bard-theory-site/",
+        "icon": "website"
+      },
+      {
         "label": "Replication Package",
         "url": "https://doi.org/10.6084/m9.figshare.32615208"
       }

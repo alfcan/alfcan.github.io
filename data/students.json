@@ -1,5 +1,20 @@
 [
   {
+    "name": "Gianfranco Barba",
+    "degree": "master",
+    "topic": "Structured Prompt Representations for Code Generation: An Empirical Study on Prompt Syntax Trees",
+    "status": "completed",
+    "academicYear": "2025/2026",
+    "institution": "University of Salerno",
+    "coSupervisors": [
+      { "name": "Prof. Fabio Palomba", "url": "" },
+      { "name": "Dott. Alfonso Cannavale", "url": "" }
+    ],
+    "description": "Re-engineering of the Prompt Syntax Tree (PST) parser into a verifiable Python package that fully preserves the source prompt text, and a paired empirical study on 600 BigCodeBench-Instruct tasks with Qwen2.5-Coder-7B-Instruct, complemented by an exploratory security analysis with CodeQL. The reference PST yields functional correctness equivalent to the original prompt, while changing outcomes on individual tasks when the structural scaffolding weighs heavily on the request; with recovery of uncovered text and domain adaptation, automatic PST conversion restores equivalence on the whole sample.",
+    "thesisUrl": "",
+    "grade": null
+  },
+  {
     "name": "Giuseppe Sabetta",
     "degree": "bachelor",
     "topic": "Support for defining security requirements using LLM and RAG",
