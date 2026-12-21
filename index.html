@@ -23,7 +23,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Figtree:ital,wght@0,300..700;1,400&family=Fragment+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Figtree:ital,wght@0,300..700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css" />
   </head>
   <body>
@@ -76,16 +76,15 @@
       <section id="home" class="hero">
         <div class="hero-grid">
           <div class="hero-content">
-            <p class="eyebrow" id="hero-eyebrow">PhD Student · SeSaLab · University of Salerno</p>
             <h1 id="hero-name">Alfonso Cannavale</h1>
             <p class="hero-headline" id="hero-headline"></p>
             <p class="hero-bio" id="hero-bio"></p>
             <div class="hero-actions">
               <a id="hero-email" class="btn btn-primary" href="#contact">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg>
-                Get in touch
+                Email me
               </a>
-              <a class="btn btn-ghost" href="#publications">Read my publications <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="#publications">Read my publications</a>
             </div>
             <ul class="social-links" id="hero-links" aria-label="Profiles"></ul>
           </div>
@@ -93,18 +92,16 @@
             <div class="hero-photo-frame">
               <img id="profile-photo" src="assets/foto_accademica.jpg" alt="Portrait of Alfonso Cannavale" width="420" height="420" />
             </div>
-            <figcaption id="hero-caption"></figcaption>
           </figure>
         </div>
-        <dl class="stats" id="hero-stats"></dl>
       </section>
 
-      <section id="featured" class="featured reveal" hidden></section>
+      <section id="featured" class="featured" hidden></section>
 
-      <section id="research" class="section reveal">
+      <section id="research" class="section">
         <header class="section-head">
           <h2>Research</h2>
-          <p class="section-intro">What I work on, and who I work with.</p>
+          <p class="section-intro">The topics I work on and the people I work with.</p>
         </header>
         <div class="section-body">
           <ol id="research-list" class="interests"></ol>
@@ -116,11 +113,11 @@
         </div>
       </section>
 
-      <section id="publications" class="section reveal">
+      <section id="publications" class="section">
         <header class="section-head">
           <h2>Publications</h2>
-          <p class="section-intro">Peer-reviewed papers, book chapters and preprints, synced from ORCID.</p>
-          <a id="scholar-link" target="_blank" rel="noreferrer" class="text-link">Google Scholar <span class="arrow" aria-hidden="true">↗</span></a>
+          <p class="section-intro">Papers, book chapters and preprints, newest first.</p>
+          <a id="scholar-link" target="_blank" rel="noreferrer" class="text-link">Google Scholar profile</a>
         </header>
         <div class="section-body">
           <div id="pub-filters" class="filters" role="group" aria-label="Filter publications"></div>
@@ -128,7 +125,7 @@
         </div>
       </section>
 
-      <section id="projects" class="section reveal">
+      <section id="projects" class="section">
         <header class="section-head">
           <h2>Projects</h2>
         </header>
@@ -137,15 +134,15 @@
         </div>
       </section>
 
-      <section id="teaching" class="section reveal">
+      <section id="teaching" class="section">
         <header class="section-head">
           <h2>Teaching</h2>
-          <p class="section-intro">Courses, lab sessions, seminars and other teaching activities.</p>
+          <p class="section-intro">Courses, lectures and seminars I have taught.</p>
         </header>
         <div class="section-body" id="teaching-content"></div>
       </section>
 
-      <section id="students" class="section reveal">
+      <section id="students" class="section">
         <header class="section-head">
           <h2>Supervision</h2>
           <p class="section-intro">Bachelor's and Master's theses I supervise or co-supervise.</p>
@@ -153,20 +150,19 @@
         <div class="section-body" id="students-content"></div>
       </section>
 
-      <section id="cv" class="section reveal">
+      <section id="cv" class="section">
         <header class="section-head">
           <h2>CV</h2>
         </header>
         <div class="section-body">
           <p>Download my full academic CV.</p>
-          <a id="cv-link" class="btn btn-ghost" target="_blank" rel="noreferrer">Download CV <span class="arrow" aria-hidden="true">↓</span></a>
+          <a id="cv-link" class="btn btn-ghost" target="_blank" rel="noreferrer">Download CV</a>
         </div>
       </section>
 
-      <section id="contact" class="contact reveal">
-        <p class="eyebrow">Contact</p>
-        <h2 class="contact-title">Let's talk research.</h2>
-        <p class="contact-text">Open to collaborations, research discussions and thesis proposals on AI agents, LLM-based systems and software quality.</p>
+      <section id="contact" class="contact">
+        <h2 class="contact-title">Get in touch</h2>
+        <p class="contact-text">I'm happy to talk about collaborations, research ideas and thesis proposals on AI agents, LLM-based systems and software quality.</p>
         <a id="email-link" class="contact-email"></a>
       </section>
     </main>
@@ -174,7 +170,7 @@
     <footer class="footer">
       <p>© <span id="year"></span> <span id="footer-name">Alfonso Cannavale</span></p>
       <p class="footer-meta" id="footer-updated"></p>
-      <a href="#home" class="text-link">Back to top <span class="arrow" aria-hidden="true">↑</span></a>
+      <a href="#home" class="text-link">Back to top</a>
     </footer>
 
     <script src="assets/js/main.js" type="module"></script>

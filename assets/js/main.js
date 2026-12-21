@@ -89,32 +89,15 @@ const setUpActiveNav = () => {
   sections.forEach((section) => observer.observe(section));
 };
 
-const setUpScrollReveal = () => {
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.04, rootMargin: '0px 0px -20px 0px' }
-  );
-  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-};
-
 // ─── Profile ─────────────────────────────────────────────────────────────────
 
 const renderProfile = (profile) => {
   document.title = `${profile.name} | PhD Student`;
   $('brand-name').textContent = profile.name;
   $('hero-name').textContent = profile.name;
-  $('hero-eyebrow').textContent = [profile.tagline, profile.affiliation].filter(Boolean).join(' · ');
   $('hero-headline').textContent = profile.headline || '';
   $('hero-headline').hidden = !profile.headline;
   $('hero-bio').textContent = profile.bio;
-  $('hero-caption').textContent = profile.affiliation || '';
   $('footer-name').textContent = profile.name;
 
   $('hero-email').href = `mailto:${profile.email}`;
@@ -135,7 +118,7 @@ const renderProfile = (profile) => {
   showSection('research', hasResearch);
   if (hasResearch) {
     $('research-list').innerHTML = profile.researchInterests
-      .map((interest, i) => `<li><span class="interest-index">${String(i + 1).padStart(2, '0')}</span>${interest}</li>`)
+      .map((interest) => `<li>${interest}</li>`)
       .join('');
     $('research-track').textContent = profile.researchTrack || '';
     $('affiliation').textContent = profile.affiliation || '';
@@ -164,15 +147,7 @@ const renderProfile = (profile) => {
 
   const email = $('email-link');
   email.href = `mailto:${profile.email}`;
-  email.innerHTML = `${profile.email} <span class="arrow" aria-hidden="true">→</span>`;
-};
-
-const renderStats = (stats) => {
-  const items = stats.filter((s) => s.value > 0);
-  $('hero-stats').innerHTML = items
-    .map((s) => `<div class="stat"><dt>${s.label}</dt><dd>${s.value}</dd></div>`)
-    .join('');
-  $('hero-stats').hidden = !items.length;
+  email.textContent = profile.email;
 };
 
 // ─── Publications ────────────────────────────────────────────────────────────
@@ -224,10 +199,7 @@ const renderFeatured = (pub, owner) => {
   const isUpcoming = pub.year > new Date().getFullYear();
   section.innerHTML = `
     <div class="featured-inner">
-      <p class="eyebrow featured-eyebrow">
-        <span class="pulse" aria-hidden="true"></span>
-        ${isUpcoming ? 'Forthcoming' : 'Latest work'} · ${pub.venue}
-      </p>
+      <p class="featured-label">${isUpcoming ? 'To appear at' : 'Latest paper, published at'} ${pub.venue}</p>
       <h2 class="featured-title">${pub.title}</h2>
       <p class="featured-authors">${highlightOwner(pub.authors, owner)}</p>
       <div class="featured-actions">
@@ -346,18 +318,19 @@ const renderTeaching = (teaching) => {
 
   const renderItem = (entry) => {
     const typeLabel = TEACHING_TYPE_LABELS[entry.type] || entry.type || '';
-    const meta = [entry.role, entry.program, entry.institution, entry.semester].filter(Boolean);
+    const role = entry.role && entry.course ? `${entry.role} for ${entry.course}` : entry.role || entry.course;
+    const meta = [role, entry.program, entry.institution, entry.semester].filter(Boolean);
     return `<article class="teaching-item">
       <div class="teaching-head">
         <h3 class="teaching-title">${entry.title}</h3>
         <div class="teaching-tags">
-          ${typeLabel ? `<span class="tag">${typeLabel}</span>` : ''}
-          ${entry.hours ? `<span class="tag tag-mono">${entry.hours}h</span>` : ''}
+          ${typeLabel && !entry.role ? `<span class="tag">${typeLabel}</span>` : ''}
+          ${entry.hours ? `<span class="tag tag-num">${entry.hours}h</span>` : ''}
         </div>
       </div>
-      ${meta.length ? `<p class="teaching-meta">${meta.join(' · ')}</p>` : ''}
+      ${meta.length ? `<p class="teaching-meta">${meta.join(', ')}</p>` : ''}
       ${entry.description ? `<p class="teaching-description">${entry.description}</p>` : ''}
-      ${entry.url ? `<a href="${entry.url}" target="_blank" rel="noreferrer" class="text-link">Course page <span class="arrow" aria-hidden="true">↗</span></a>` : ''}
+      ${entry.url ? `<a href="${entry.url}" target="_blank" rel="noreferrer" class="text-link">Course page</a>` : ''}
     </article>`;
   };
 
@@ -412,8 +385,8 @@ const renderStudents = (students, owner) => {
       ${
         student.grade || student.thesisUrl
           ? `<div class="student-footer">
-              ${student.grade ? `<span class="tag tag-mono">${student.grade}</span>` : ''}
-              ${student.thesisUrl ? `<a href="${student.thesisUrl}" target="_blank" rel="noreferrer" class="text-link">Thesis <span class="arrow" aria-hidden="true">↗</span></a>` : ''}
+              ${student.grade ? `<span class="tag tag-num">${student.grade}</span>` : ''}
+              ${student.thesisUrl ? `<a href="${student.thesisUrl}" target="_blank" rel="noreferrer" class="text-link">Read the thesis</a>` : ''}
             </div>`
           : ''
       }
@@ -452,7 +425,6 @@ const init = async () => {
       'afterbegin',
       errorBanner('Failed to load profile data. If running locally, serve the folder (e.g. <code>npx serve .</code>) instead of opening the file directly.')
     );
-    setUpScrollReveal();
     return;
   }
 
@@ -479,12 +451,6 @@ const init = async () => {
   if (students) renderStudents(students, profile.name);
   else $('students-content').innerHTML = errorBanner('Failed to load supervision data. Please try reloading the page.');
 
-  renderStats([
-    { label: 'Publications', value: papers.length },
-    { label: 'Theses supervised', value: students?.length || 0 },
-    { label: 'Teaching activities', value: teaching?.length || 0 },
-  ]);
-
   if (config?.lastPublicationSync) {
     const date = new Date(config.lastPublicationSync.replace(' UTC', 'Z').replace(' ', 'T'));
     if (!Number.isNaN(date.getTime())) {
@@ -492,7 +458,6 @@ const init = async () => {
     }
   }
 
-  setUpScrollReveal();
   setUpActiveNav();
 };
 

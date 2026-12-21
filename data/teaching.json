@@ -1,7 +1,7 @@
 [
   {
     "type": "seminar",
-    "title": "Guest Lecture — Testing Large Language Model (LLM) Applications",
+    "title": "Testing Large Language Model (LLM) Applications",
     "course": "Software Engineering for AI",
     "role": "Guest Lecturer",
     "institution": "University of Salerno",
@@ -15,7 +15,7 @@
   },
   {
     "type": "seminar",
-    "title": "Guest Lecture — UML Modeling, Prototyping and GitHub Fundamentals",
+    "title": "UML Modeling, Prototyping and GitHub Fundamentals",
     "course": "Software Engineering",
     "role": "Guest Lecturer",
     "institution": "University of Salerno",
@@ -29,7 +29,7 @@
   },
   {
     "type": "seminar",
-    "title": "Guest Lecture — Software Configuration Management with GitHub",
+    "title": "Software Configuration Management with GitHub",
     "course": "Software Engineering and Advanced Techniques (ISTA)",
     "role": "Guest Lecturer",
     "institution": "University of Salerno",
@@ -43,7 +43,7 @@
   },
   {
     "type": "seminar",
-    "title": "Guest Lecture — LLMs in Software Engineering Tasks",
+    "title": "LLMs in Software Engineering Tasks",
     "course": "Software Engineering",
     "role": "Guest Lecturer",
     "institution": "University of Salerno",
