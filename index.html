@@ -4,37 +4,52 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Alfonso Cannavale | PhD Student</title>
-    <meta name="description" content="Personal academic website of Alfonso Cannavale, PhD Student at SeSaLab, University of Salerno." />
+    <meta name="description" content="Personal academic website of Alfonso Cannavale, PhD Student at SeSaLab, University of Salerno. Research on Agentic AI engineering and quality assurance for AI/ML systems." />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
     <meta property="og:title" content="Alfonso Cannavale | PhD Student" />
     <meta property="og:description" content="Research in Agentic AI and testing for AI/ML systems." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://alfonsocannavale.it" />
     <meta property="og:image" content="https://alfonsocannavale.it/assets/foto_accademica.jpg" />
+    <script>
+      // Set the theme before first paint to avoid a flash of the wrong theme.
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Figtree:ital,wght@0,300..700;1,400&family=Fragment+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="topbar">
-      <a href="#home" class="brand" id="brand-name">Alfonso Cannavale</a>
-      <nav class="desktop-nav">
-        <a href="#about">About</a>
-        <a href="#research">Research Interests</a>
+      <a href="#home" class="brand" aria-label="Back to top">
+        <span class="brand-mark" aria-hidden="true">AC</span>
+        <span class="brand-name" id="brand-name">Alfonso Cannavale</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Sections">
+        <a href="#research">Research</a>
         <a href="#publications">Publications</a>
         <a href="#projects">Projects</a>
         <a href="#teaching">Teaching</a>
-        <a href="#cv">CV</a>
         <a href="#students">Supervision</a>
+        <a href="#cv">CV</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" id="theme-toggle" aria-label="Toggle dark mode">☀️</button>
-        <button type="button" id="menu-toggle" aria-label="Open menu" aria-expanded="false" popovertarget="mobile-menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon"><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to dark theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <button type="button" id="menu-toggle" class="icon-btn" aria-label="Open menu" aria-expanded="false" popovertarget="mobile-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="8" x2="20" y2="8"></line><line x1="4" y1="16" x2="20" y2="16"></line></svg>
         </button>
       </div>
     </header>
@@ -42,110 +57,126 @@
     <div id="mobile-menu" popover class="mobile-menu">
       <div class="mobile-menu-header">
         <span class="mobile-menu-title">Navigation</span>
-        <button type="button" id="menu-close" aria-label="Close menu" popovertarget="mobile-menu" popovertargetaction="hide">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <button type="button" id="menu-close" class="icon-btn" aria-label="Close menu" popovertarget="mobile-menu" popovertargetaction="hide">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
-      <nav class="mobile-nav">
-        <a href="#about">About</a>
-        <a href="#research">Research Interests</a>
+      <nav class="mobile-nav" aria-label="Sections">
+        <a href="#research">Research</a>
         <a href="#publications">Publications</a>
         <a href="#projects">Projects</a>
         <a href="#teaching">Teaching</a>
-        <a href="#cv">CV</a>
         <a href="#students">Supervision</a>
+        <a href="#cv">CV</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
 
-    <main id="home" class="layout">
-      <section class="hero card reveal">
-        <div class="hero-content">
-          <h1 id="hero-name">Alfonso Cannavale</h1>
-          <p id="hero-tagline" class="tagline">PhD Student at SeSaLab</p>
-          <p id="hero-bio" class="bio"></p>
-          <div class="hero-links" id="hero-links"></div>
-        </div>
-        <div class="hero-photo-wrap">
-          <div class="photo-glow"></div>
-          <img id="profile-photo" src="assets/foto_accademica.jpg" alt="Alfonso Cannavale, PhD student at SeSaLab, University of Salerno" />
-        </div>
-      </section>
-
-      <section id="about" class="card reveal">
-        <h2>About</h2>
-        <p id="about-text"></p>
-        <p class="muted">Research track: <span id="research-track"></span></p>
-        <p class="muted">Supervisors: <span id="supervisors"></span></p>
-      </section>
-
-      <section id="research" class="card reveal">
-        <h2>Research Interests</h2>
-        <ul id="research-list" class="pill-list"></ul>
-      </section>
-
-      <section id="publications" class="card reveal">
-        <div class="section-head">
-          <div class="head-left">
-            <h2>Publications</h2>
-            <div id="pub-filters" class="pub-filters">
-              <button type="button" class="filter-btn active" data-filter="all">All</button>
-              <button type="button" class="filter-btn" data-filter="journal">Journals</button>
-              <button type="button" class="filter-btn" data-filter="conference">Conferences</button>
-              <button type="button" class="filter-btn" data-filter="book">Book Chapters</button>
-              <button type="button" class="filter-btn" data-filter="other">Preprints & Other</button>
+    <main id="main">
+      <section id="home" class="hero">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <p class="eyebrow" id="hero-eyebrow">PhD Student · SeSaLab · University of Salerno</p>
+            <h1 id="hero-name">Alfonso Cannavale</h1>
+            <p class="hero-headline" id="hero-headline"></p>
+            <p class="hero-bio" id="hero-bio"></p>
+            <div class="hero-actions">
+              <a id="hero-email" class="btn btn-primary" href="#contact">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg>
+                Get in touch
+              </a>
+              <a class="btn btn-ghost" href="#publications">Read my publications <span class="arrow" aria-hidden="true">→</span></a>
             </div>
+            <ul class="social-links" id="hero-links" aria-label="Profiles"></ul>
           </div>
-          <a id="scholar-link" target="_blank" rel="noreferrer" class="view-all-link">Google Scholar <span class="arrow">→</span></a>
+          <figure class="hero-photo">
+            <div class="hero-photo-frame">
+              <img id="profile-photo" src="assets/foto_accademica.jpg" alt="Portrait of Alfonso Cannavale" width="420" height="420" />
+            </div>
+            <figcaption id="hero-caption"></figcaption>
+          </figure>
         </div>
-        <div id="publications-grid" class="pub-grid"></div>
+        <dl class="stats" id="hero-stats"></dl>
       </section>
 
-      <section id="projects" class="card reveal">
-        <h2>Projects</h2>
-        <ul id="projects-list"></ul>
-      </section>
+      <section id="featured" class="featured reveal" hidden></section>
 
-      <section id="teaching" class="card reveal">
-        <div class="section-head">
-          <div class="head-left">
-            <h2>Teaching</h2>
-            <p class="section-intro">Courses, lab sessions, seminars, and other academic teaching activities.</p>
-          </div>
+      <section id="research" class="section reveal">
+        <header class="section-head">
+          <h2>Research</h2>
+          <p class="section-intro">What I work on, and who I work with.</p>
+        </header>
+        <div class="section-body">
+          <ol id="research-list" class="interests"></ol>
+          <dl class="facts">
+            <div><dt>Research track</dt><dd id="research-track"></dd></div>
+            <div><dt>Supervisors</dt><dd id="supervisors"></dd></div>
+            <div><dt>Affiliation</dt><dd id="affiliation"></dd></div>
+          </dl>
         </div>
-        <div id="teaching-content"></div>
       </section>
 
-      <section id="cv" class="card reveal">
-        <h2>CV</h2>
-        <p>
-          I do not currently provide a downloadable CV on this page.
-          For a complete and updated academic record, please refer to my publication profiles
-          and contact me directly.
-        </p>
-      </section>
-
-      <section id="students" class="card reveal">
-        <div class="section-head">
-          <div class="head-left">
-            <h2>Student Supervision</h2>
-            <p class="section-intro">Undergraduate and graduate students I supervise or co-supervise for their thesis research.</p>
-          </div>
+      <section id="publications" class="section reveal">
+        <header class="section-head">
+          <h2>Publications</h2>
+          <p class="section-intro">Peer-reviewed papers, book chapters and preprints, synced from ORCID.</p>
+          <a id="scholar-link" target="_blank" rel="noreferrer" class="text-link">Google Scholar <span class="arrow" aria-hidden="true">↗</span></a>
+        </header>
+        <div class="section-body">
+          <div id="pub-filters" class="filters" role="group" aria-label="Filter publications"></div>
+          <div id="publications-grid" class="pub-list" aria-live="polite"></div>
         </div>
-        <div id="students-content"></div>
       </section>
 
-      <section id="contact" class="card reveal">
-        <h2>Contact</h2>
-        <p>Feel free to reach out for collaborations, research discussions, or project ideas.</p>
-        <p><a id="email-link" aria-label="Send an email to Alfonso"></a></p>
+      <section id="projects" class="section reveal">
+        <header class="section-head">
+          <h2>Projects</h2>
+        </header>
+        <div class="section-body">
+          <ul id="projects-list" class="projects"></ul>
+        </div>
+      </section>
+
+      <section id="teaching" class="section reveal">
+        <header class="section-head">
+          <h2>Teaching</h2>
+          <p class="section-intro">Courses, lab sessions, seminars and other teaching activities.</p>
+        </header>
+        <div class="section-body" id="teaching-content"></div>
+      </section>
+
+      <section id="students" class="section reveal">
+        <header class="section-head">
+          <h2>Supervision</h2>
+          <p class="section-intro">Bachelor's and Master's theses I supervise or co-supervise.</p>
+        </header>
+        <div class="section-body" id="students-content"></div>
+      </section>
+
+      <section id="cv" class="section reveal">
+        <header class="section-head">
+          <h2>CV</h2>
+        </header>
+        <div class="section-body">
+          <p>Download my full academic CV.</p>
+          <a id="cv-link" class="btn btn-ghost" target="_blank" rel="noreferrer">Download CV <span class="arrow" aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <section id="contact" class="contact reveal">
+        <p class="eyebrow">Contact</p>
+        <h2 class="contact-title">Let's talk research.</h2>
+        <p class="contact-text">Open to collaborations, research discussions and thesis proposals on AI agents, LLM-based systems and software quality.</p>
+        <a id="email-link" class="contact-email"></a>
       </section>
     </main>
 
-    <footer>
-      <p>© <span id="year"></span> <span id="footer-name">Alfonso Cannavale</span>. Built for GitHub Pages.</p>
+    <footer class="footer">
+      <p>© <span id="year"></span> <span id="footer-name">Alfonso Cannavale</span></p>
+      <p class="footer-meta" id="footer-updated"></p>
+      <a href="#home" class="text-link">Back to top <span class="arrow" aria-hidden="true">↑</span></a>
     </footer>
 
     <script src="assets/js/main.js" type="module"></script>
-</body>
+  </body>
 </html>

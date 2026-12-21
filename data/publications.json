@@ -9,6 +9,7 @@
     "url": "",
     "pdf": "assets/pdf/ICSE_2027-Agent_RE_STGT.pdf",
     "manual": true,
+    "featured": true,
     "artifacts": [
       {
         "label": "Project Website",

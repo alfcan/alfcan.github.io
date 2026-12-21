@@ -280,7 +280,7 @@ def main() -> None:
     for w in final_works:
         norm = normalize_title(w.get("title", ""))
         if norm in existing_map:
-            for field in ("pdf", "artifacts"):
+            for field in ("pdf", "artifacts", "featured"):
                 if field in existing_map[norm]:
                     w[field] = existing_map[norm][field]
 
